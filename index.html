@@ -1,0 +1,100 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Clone</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="left-header">
+    <button class="icon-btn" id="menuBtn" aria-label="Toggle sidebar">☰</button>
+    <a class="logo" href="#" id="homeLogo">
+      <span class="logo-icon">▶</span><strong>YouTube</strong>
+    </a>
+  </div>
+
+  <form class="search-box" id="searchForm">
+    <input id="searchInput" type="search" placeholder="Search" aria-label="Search videos">
+    <button type="submit" aria-label="Search">⌕</button>
+  </form>
+
+  <div class="right-header">
+    <button class="icon-btn" id="themeBtn" title="Toggle dark mode">🌙</button>
+    <button class="create-btn" id="createBtn">＋ Create</button>
+    <div class="avatar">U</div>
+  </div>
+</header>
+
+<div class="app-layout">
+  <aside class="sidebar" id="sidebar">
+    <button class="side-link active" data-page="home">⌂ <span>Home</span></button>
+    <button class="side-link" data-page="shorts">▣ <span>Shorts</span></button>
+    <button class="side-link" data-page="subscriptions">▤ <span>Subscriptions</span></button>
+    <hr>
+    <h4>You</h4>
+    <button class="side-link" data-page="history">◷ <span>History</span></button>
+    <button class="side-link" data-page="liked">♡ <span>Liked videos</span></button>
+    <button class="side-link" data-page="watchlater">▱ <span>Watch later</span></button>
+    <hr>
+    <h4>Explore</h4>
+    <button class="side-link" data-category="Music">♫ <span>Music</span></button>
+    <button class="side-link" data-category="Gaming">🎮 <span>Gaming</span></button>
+    <button class="side-link" data-category="Education">▣ <span>Learning</span></button>
+    <button class="side-link" data-category="Technology">💻 <span>Technology</span></button>
+  </aside>
+
+  <main class="main-content">
+    <section id="homePage">
+      <div class="category-bar" id="categoryBar"></div>
+      <h2 class="section-heading" id="sectionHeading">Recommended videos</h2>
+      <div class="video-grid" id="videoGrid"></div>
+    </section>
+
+    <section id="watchPage" class="watch-page hidden">
+      <button class="back-btn" id="backBtn">← Back to videos</button>
+      <div class="watch-layout">
+        <div class="watch-main">
+          <div class="player-box" id="playerBox"></div>
+          <h2 id="watchTitle"></h2>
+
+          <div class="channel-row">
+            <div class="channel-avatar" id="channelAvatar">C</div>
+            <div class="channel-details">
+              <strong id="watchChannel"></strong>
+              <small id="watchSubscribers"></small>
+            </div>
+            <button class="subscribe-btn" id="subscribeBtn">Subscribe</button>
+            <button class="action-btn" id="likeBtn">👍 <span id="likeCount">0</span></button>
+            <button class="action-btn" id="saveBtn">＋ Save</button>
+          </div>
+
+          <div class="description-box" id="watchDescription"></div>
+
+          <section class="comments">
+            <h3>Comments</h3>
+            <form id="commentForm">
+              <input id="commentInput" type="text" placeholder="Add a comment..." required>
+              <button type="submit">Comment</button>
+            </form>
+            <div id="commentList"></div>
+          </section>
+        </div>
+
+        <aside class="recommendations">
+          <h3>Up next</h3>
+          <div id="recommendationList"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
